@@ -1,0 +1,200 @@
+There are only 10 types of people in the world: those who understand binary and those who don't.
+A TCP packet walks into a bar and says "I'd like a beer." The bartender says "You want a beer?" The TCP packet says "Yes, a beer."
+Why do programmers prefer dark mode? Because light attracts bugs.
+To understand recursion, you must first understand recursion.
+Unix is user-friendly. It's just picky about who its friends are.
+There's no place like 127.0.0.1.
+sudo make me a sandwich.
+A Linux sysadmin walks into a pharmacy: "Give me some of those anti-virus tablets." Pharmacist: "So you run Windows?"
+Linux: where "rm -rf /" is a rite of passage and "sudo" is the magic word.
+How many Linux users does it take to change a light bulb? One — but they'll compile the kernel module for it first.
+Why did the Linux admin break up with the Windows admin? There was no compatibility.
+I'd tell you a UDP joke, but you might not get it.
+In a world without fences and walls, who needs Gates and Windows?
+I don't have a girlfriend, but I do know a girl who would be really mad if she heard me say that. —Mitch Hedberg, probably a Linux user.
+Roses are red, violets are blue, segmentation fault (core dumped).
+My software never has bugs. It just develops random features.
+Linux — because rebooting is for adding new hardware.
+The cloud is just someone else's computer.
+Real programmers don't comment their code. If it was hard to write, it should be hard to read.
+A SQL query walks into a bar, sees two tables and asks "Can I JOIN you?"
+Why do Java developers wear glasses? Because they can't C#.
+The best thing about a boolean is that even if you're wrong, you're only off by a bit.
+Knock knock. Who's there? *very long pause* ...Java.
+Files don't just disappear — they get unlinked and await garbage collection in the great /dev/null.
+I have a joke about git but I can't push it — it keeps getting rejected.
+There are two hard things in computer science: cache invalidation, naming things, and off-by-one errors.
+99 little bugs in the code, 99 little bugs. Take one down, patch it around — 127 little bugs in the code.
+It's not a bug — it's an undocumented feature.
+"It works on my machine!" — then we'll ship your machine.
+A man walks into a library and asks for books about paranoia. The librarian whispers "They're right behind you!"
+chmod 777 is like leaving your house with the doors open, windows open, and a neon sign saying "come on in."
+I changed my password to "incorrect" so whenever I forget it, the computer will say "Your password is incorrect."
+Linux is only free if your time has no value. — Jamie Zawinski
+A QA engineer walks into a bar. Orders 1 beer. Orders 0 beers. Orders 99999999 beers. Orders -1 beers. Orders a lizard. Orders NULL beers.
+Why do Linux admins make terrible DJs? Because they keep killing the processes.
+Behind every successful coder there's a Stack Overflow answer from 2012.
+What's a Linux user's favorite dance? The "chmod chmod" shuffle.
+Saying "I use Arch, btw" is the Linux equivalent of being vegan at a dinner party.
+The Linux kernel is like a shark — it has to keep moving or it dies. Also it's terrifying.
+What do you call a group of Linux users? A distro-bution.
+I’m writing a book on Linux. It’s mostly about the struggle of finding the right driver.
+My girlfriend left me because I kept talking about the kernel. She said it was a core issue.
+Why did the Linux kernel become a motivational speaker? Because it’s all about process improvement.
+I asked a Linux user what time it was. They told me how to build a watch from source.
+In Linux, "man" is the only command that actually gives you directions.
+I tried to install Linux on my fridge. Now it only opens if I sudo open.
+My computer is so Linux, it won't even talk to me unless I’m in the sudoers file.
+Linux is like a puzzle where the pieces are also puzzles.
+I told my boss my code was self-documenting. He said, "You mean it's in /dev/null?"
+Why did the Linux server get a medal? It had 99.999% uptime and zero attitude.
+My AWS bill is the only thing that grows faster than my code’s memory leak.
+I asked an AWS architect for a glass of water. They gave me an S3 bucket and told me to figure out the IAM policy.
+If you want to know how much someone makes, just ask them what their AWS bill is.
+us-east-1 is the Bermuda Triangle of the internet.
+I told my therapist I was feeling "cloudy." She said, "Maybe you just need to reboot your EC2 instance."
+AWS naming convention: Let's pick a random word and add 'Elastic' to it.
+I tried to explain serverless to my grandma. Now she thinks my code lives in heaven.
+My AWS architect friend is great at parties. He always scales the fun horizontally.
+What's the difference between a cloud architect and a weather forecaster? One gets paid to be wrong about the rain, the other gets paid to be wrong about the bill.
+Cloud computing is just a fancy way of saying "I can't afford my own data center."
+Kubernetes is Greek for "I have too many containers and not enough sanity."
+I asked a DevOps engineer how their day was. They sent me a YAML file with 500 lines of configuration.
+My CI/CD pipeline is like a Rube Goldberg machine, but with more "Permission Denied" errors.
+We don't have bugs in DevOps, we have "temporary infrastructure drifts."
+I told my dog to "sit." He waited for the Kubernetes scheduler to find a node.
+Docker is like a lunchbox, but if you forget the lid, the whole playground crashes.
+I have a joke about Terraform, but it’s still in the 'plan' phase.
+My Kubernetes cluster is like a toddler. It needs constant attention and occasionally screams for no reason.
+I asked my Jenkins server for a raise. It said, "Build failed. Try again in 5 minutes."
+DevOps is the art of moving a problem from the code to the infrastructure and back again.
+I'm starting a band called 'The Cloud Architects.' We don't have any instruments, but we have a great diagram of how they would work together.
+Why do SREs love the movie 'Inception'? Because they spend all day trying to figure out which dream layer the bug is in.
+I asked my boss if I could work from home. He said, "Your code is already serverless, why aren't you?"
+My therapist asked me where I see myself in five years. I told her, "Hopefully still in a free-tier EC2 instance."
+I tried to explain 'infrastructure as code' to my wife. She asked if that meant she could 'git revert' our dinner.
+My AWS bill is so high, Amazon sent me a Christmas card.
+Why did the DevOps engineer get a divorce? There was no 'roll-back' strategy for the wedding.
+I asked my computer for a joke. It said, "Windows is updating. Do not turn off your computer."
+My Kubernetes cluster is like a complicated relationship. It's always 'pending' or 'terminating.'
+I tried to use a 'cloud' to store my physical files. Now all my papers are wet and the neighbors are confused.
+I'm writing a song about a developer. It's called 'I'm Not Lazy, I'm Just Multi-threaded.'
+My AWS bill is the only thing that keeps me up at night. That and the 'high CPU' alarms.
+I asked a cloud architect how to build a house. They told me to start by setting up a VPC.
+My CI/CD pipeline is so slow, I have time to learn a new language between 'git push' and the build failing.
+I told my boss my code was 'scalable.' He asked if that meant it could fail on a thousand machines at once.
+Why did the Linux user go to the party? Because he heard there would be 'open' bar.
+My computer is so old, it still thinks 'the cloud' is something that happens before rain.
+I asked a DevOps engineer for the time. They told me to check the logs.
+My AWS account is like a gym membership. I pay for it every month but never actually use the 'Elastic' parts.
+I'm starting a new religion based on Kubernetes. Our main tenet is that everything is 'eventually consistent.'
+I told my therapist I have a fear of failure. She said, "In DevOps, we call that a 'learning opportunity'—usually at 3 AM."
+My AWS bill is so big, it has its own gravitational pull.
+Why did the cloud architect get lost? Because he couldn't find his way out of the 'management console.'
+I asked a Linux user why they don't like Windows. They said, "Because I prefer my bugs to be documented by a community, not a corporation."
+My CI/CD pipeline is like a bad relationship. It always fails at the most inconvenient times.
+I tried to explain 'containerization' to my cat. Now she thinks she can live in a box forever (to be fair, she already did).
+My AWS bill is the only reason I still have a job. I need the money to pay it.
+Why did the DevOps engineer get a ticket? He was 'throttling' the traffic.
+I asked a cloud architect for a favor. They said, "Sure, just open a ticket and wait for the auto-scaling to kick in."
+My computer is so Linux, it won't even let me play games unless I compile them myself.
+I'm starting a band called 'The Jenkins Plugins.' We're constantly out of date and prone to crashing.
+My AWS bill is like a horror movie. I'm too scared to look at the end.
+Why did the Linux user get a dog? To help with the 'tail' command.
+I asked a DevOps engineer how to fix a broken heart. They said, "Have you tried 'git reset --hard'?"
+My CI/CD pipeline is so fast, I don't even have time to finish my coffee before it fails.
+I told my boss I was 'cloud-native.' He said, "Does that mean you're expensive and hard to understand?"
+Why did the cloud architect get a divorce? Because his wife felt like he was 'under-provisioning' the relationship.
+I asked a Linux user for a light. They gave me a 'shell' script.
+My AWS bill is so high, Jeff Bezos personally thanked me for his new yacht.
+Why did the DevOps engineer go to the beach? To work on his 'sand-box' environment.
+I asked a cloud architect for a recipe. They told me to start by choosing a region.
+My computer is so old, it still thinks 'Docker' is someone who works at a shipyard.
+I'm starting a new podcast called 'The AWS Billing Department.' It's just two hours of me crying.
+Why did the Linux user get a job at the bank? Because he's good at 'root' access.
+I asked a DevOps engineer how to find happiness. They said, "It's easy, just automate your misery."
+My CI/CD pipeline is like a box of chocolates. You never know which stage is going to fail.
+I told my boss I was 'serverless.' He asked why I was sitting at a desk then.
+Why did the cloud architect get a cat? To keep an eye on the 'cloud-watch.'
+I asked a Linux user for a ride. They told me to check the 'bus' speed.
+My AWS bill is so big, it has its own zip code.
+Why did the DevOps engineer get a promotion? Because he was great at 'masking' the problems.
+I asked a cloud architect for a drink. They gave me a 'lambda' function and told me to trigger it.
+My computer is so Linux, it won't even let me use a mouse. It thinks they're 'unreliable.'
+I'm starting a band called 'The S3 Buckets.' We have a lot of storage, but no one can find our music.
+My AWS bill is the only thing that's truly 'elastic'—it only ever stretches upwards.
+Why did the Linux user get a divorce? Because his wife felt like he was 'backgrounding' her.
+I asked a DevOps engineer for advice. They told me to 'fail fast'—which I've been doing my whole life.
+My CI/CD pipeline is like a ghost. I can't see it, but I know it's there because things keep breaking.
+I told my boss I was 'highly available.' He said, "Great, you can work this weekend then."
+Why did the cloud architect get a ticket? For 'exceeding the limit'—specifically on his credit card.
+I asked a Linux user for a snack. They gave me a 'grep' fruit.
+My AWS bill is so high, I'm thinking of starting my own cloud just to pay for it.
+Why did the DevOps engineer go to the gym? To work on his 'deployment' speed.
+I asked a cloud architect for a map. They gave me a 'route' table.
+My computer is so old, it still thinks 'YAML' is a brand of yogurt.
+I'm starting a new job as a 'Cloud Cost Optimizer.' My first task is to delete everyone's account.
+Why did the Linux user get a job at the zoo? Because he's good at 'cat'ting.
+I asked a DevOps engineer how to be successful. They said, "Just keep pushing until it works."
+My CI/CD pipeline is like a bad dream. I keep waking up to 'Build Failed' emails.
+I told my boss I was 'cloud-agnostic.' He said, "Does that mean you don't believe in the bill?"
+Why did the cloud architect get a dog? To help him with 'fetch'ing the logs.
+I asked a Linux user for a pen. They gave me a 'bash' script that generates a PDF.
+My AWS bill is so big, it's currently being audited by the IRS.
+Why did the DevOps engineer get a divorce? Because his wife tired of him 'automating' their anniversaries.
+I asked a cloud architect for a favor. They said, "Sure, just give me your IAM credentials and I'll do it for you."
+My computer is so Linux, it won't even let me use the internet unless I'm using a 'secure' shell.
+I'm starting a band called 'The Kubernetes Nodes.' We're all very small and easily replaced.
+My AWS bill is the only thing that's truly 'global.' It affects my bank account in every region.
+Why did the Linux user get a job at the museum? Because he's good at 'tar'ring things.
+I asked a DevOps engineer for the meaning of life. They said, "It's simple: commit, build, deploy, repeat."
+My CI/CD pipeline is like a roller coaster. It's mostly just me screaming while things go downhill.
+I told my boss I was 'scalable.' He said, "Great, you can do the work of ten people for the price of one."
+Why did the cloud architect get a ticket? For 'unauthorized access' to his own bank account.
+I asked a Linux user for a drink. They gave me a 'root' beer.
+My AWS bill is so big, I had to take out a second mortgage to pay for my 'Hello World' app.
+Why did the DevOps engineer go to the beach? To work on his 'container' ship.
+I asked a cloud architect for a book recommendation. They gave me the 'AWS Documentation.' I'm still on page 5 after three years.
+My computer is so old, it still thinks 'S3' is a car model.
+I'm starting a new podcast called 'The YAML Files.' It's just me complaining about indentation.
+Why did the Linux user get a job at the library? Because he's good at 'man' pages.
+I asked a DevOps engineer how to win an argument. They said, "Just 'force push' your opinion."
+My CI/CD pipeline is like a mystery novel. I have no idea who killed the build.
+I told my boss I was 'serverless.' He asked where my paycheck was supposed to go then.
+Why did the cloud architect get a cat? To keep an eye on the 'cloud-init.'
+I asked a Linux user for a ride. They told me to check the 'driver' status.
+My AWS bill is so big, it's being used as a reference for 'infinite' in math classes.
+Why did the DevOps engineer get a promotion? Because he was great at 'rolling' with the punches.
+I asked a cloud architect for a drink. They gave me a 'bucket' of water and told me to set up a CDN.
+My computer is so Linux, it won't even let me use a printer. It thinks they're 'voodoo.'
+I'm starting a band called 'The Elastic Load Balancers.' We're great at spreading the fun, but we're very expensive to maintain.
+My AWS bill is the only thing that's truly 'dynamic.' It changes every time I blink.
+Why did the Linux user get a divorce? Because his wife felt like he was 'forking' the conversation.
+I asked a DevOps engineer for advice. They told me to 'test in production'—which is why I'm currently unemployed.
+My CI/CD pipeline is like a haunted house. Every time I turn a corner, a new bug jumps out at me.
+I told my boss I was 'highly available.' He said, "Great, you can work the night shift too."
+Why did the cloud architect get a ticket? For 'parking' his instances in the wrong region.
+I asked a Linux user for a snack. They gave me a 'chip'—but it was for a motherboard.
+My AWS bill is so high, I'm thinking of moving to a yurt and giving up technology.
+Why did the DevOps engineer go to the gym? To work on his 'continuous' improvement.
+I asked a cloud architect for a map. They gave me a 'topology' diagram.
+My computer is so old, it still thinks 'Kubernetes' is a type of salad.
+I'm starting a new job as a 'Cloud Cost Whisperer.' I just spend all day telling people to turn off their servers.
+Why did the Linux user get a job at the circus? Because he's good at 'shell' games.
+I asked a DevOps engineer how to be happy. They said, "It's easy, just 'git commit --amend' your mistakes."
+My CI/CD pipeline is like a bad movie. The plot makes no sense and the ending is always a disaster.
+I told my boss I was 'cloud-native.' He asked if that meant I was 'born in the cloud'—no, it just means I'm expensive to keep around.
+Why did the cloud architect get a dog? To help him with 'cloud-trail'ing.
+I asked a Linux user for a pen. They gave me a 'vi' editor.
+My AWS bill is so big, it has its own PR department.
+Why did the DevOps engineer get a divorce? Because his wife was tired of him 'load balancing' his time between her and the server.
+I asked a cloud architect for a favor. They said, "Sure, just give me your credit card number and I'll 'scale' your problems away."
+My computer is so Linux, it won't even let me use the 'backspace' key. It thinks I should just 'be correct the first time.'
+I'm starting a band called 'The IAM Roles.' We're all very restricted in what we can do.
+My AWS bill is the only thing that's truly 'resilient.' It survives even after I delete my account.
+Why did the Linux user get a job at the post office? Because he's good at 'grep'ping for addresses.
+I asked a DevOps engineer for the meaning of life. They said, "It's simple: 200 OK."
+My CI/CD pipeline is like a bad relationship. It's full of 'breaking' changes and 'rejection.'
+I told my boss I was 'scalable.' He said, "Great, you can work for free then."
+Why did the cloud architect get a ticket? For 'speeding' up the build process.
+I asked a Linux user for a drink. They gave me a 'process'—and told me to 'wait' for it to finish.

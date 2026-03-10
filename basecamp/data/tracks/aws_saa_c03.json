@@ -1,0 +1,490 @@
+[
+  {
+    "id": "vpc-peering-vs-tgw",
+    "domain": "VPC & Networking",
+    "title": "VPC Peering vs Transit Gateway",
+    "body": "VPC Peering is a direct, non-transitive mesh link between two VPCs. Transit Gateway acts as a regional hub — one attachment scales to thousands of VPCs. Use peering for simple/low-latency; TGW for scale.",
+    "tags": ["vpc", "transit-gateway", "networking"],
+    "difficulty": 2
+  },
+  {
+    "id": "s3-storage-classes",
+    "domain": "S3",
+    "title": "S3 Storage Classes",
+    "body": "Standard for frequent access, IA for infrequent, One Zone-IA saves cost with single AZ, Glacier for archival (minutes to hours retrieve), Glacier Deep Archive for 12-hour recovery. Intelligent-Tiering auto-moves objects.",
+    "tags": ["s3", "storage", "cost"],
+    "difficulty": 1
+  },
+  {
+    "id": "iam-policy-evaluation",
+    "domain": "IAM",
+    "title": "IAM Policy Evaluation Logic",
+    "body": "Default deny → evaluate all policies → explicit deny wins → explicit allow needed. SCPs, permission boundaries, session policies, and identity/resource policies all intersect. Explicit deny always overrules allow.",
+    "tags": ["iam", "security", "policies"],
+    "difficulty": 3
+  },
+  {
+    "id": "ec2-instance-types",
+    "domain": "EC2",
+    "title": "EC2 Instance Families",
+    "body": "M = general purpose, C = compute optimized, R = memory optimized, T = burstable, I/D = storage optimized, P/G = GPU, Inf = inference. The number after the letter is the generation (e.g. m7g = 7th gen Graviton).",
+    "tags": ["ec2", "compute"],
+    "difficulty": 1
+  },
+  {
+    "id": "rds-multi-az-vs-read-replica",
+    "domain": "RDS & Databases",
+    "title": "RDS Multi-AZ vs Read Replicas",
+    "body": "Multi-AZ is for high availability — synchronous standby, automatic failover, same region. Read Replicas are for performance — async replication, can be cross-region, can be promoted. Multi-AZ ≠ scaling; Read Replicas ≠ HA.",
+    "tags": ["rds", "databases", "ha"],
+    "difficulty": 2
+  },
+  {
+    "id": "route53-routing-policies",
+    "domain": "Route 53",
+    "title": "Route 53 Routing Policies",
+    "body": "Simple (one record), Weighted (split traffic by %), Latency (closest region), Failover (active-passive), Geolocation (by country/continent), Geoproximity (by bias), Multi-value (multiple healthy IPs).",
+    "tags": ["route53", "dns", "networking"],
+    "difficulty": 2
+  },
+  {
+    "id": "cloudfront-origins",
+    "domain": "CloudFront & Caching",
+    "title": "CloudFront Origin Types",
+    "body": "S3 bucket (with OAC for private), ALB, EC2, custom HTTP origin, MediaStore, Lambda@Edge. Use custom origin for anything with an HTTP endpoint. OAC replaces OAI for S3 origins.",
+    "tags": ["cloudfront", "cdn", "caching"],
+    "difficulty": 2
+  },
+  {
+    "id": "sqs-vs-sns",
+    "domain": "SQS, SNS, SES",
+    "title": "SQS vs SNS",
+    "body": "SQS = queue (pull model, decoupling, consumer polls). SNS = topic (push model, fan-out, pub/sub). Use SQS for guaranteed processing. Use SNS to broadcast to many subscribers. Combine SNS→SQS for fan-out pattern.",
+    "tags": ["sqs", "sns", "messaging"],
+    "difficulty": 1
+  },
+  {
+    "id": "lambda-limits",
+    "domain": "Lambda & Serverless",
+    "title": "Lambda Key Limits",
+    "body": "15-min max timeout, 10GB max memory, 512MB /tmp (configurable to 10GB), 6MB sync payload, 256KB async payload, 1000 default concurrent executions (can request increase), 50MB deployment zip (250MB unzipped).",
+    "tags": ["lambda", "serverless", "limits"],
+    "difficulty": 2
+  },
+  {
+    "id": "ecs-vs-eks",
+    "domain": "ECS & EKS",
+    "title": "ECS vs EKS",
+    "body": "ECS = AWS-native container orchestration, simpler, tighter AWS integration. EKS = managed Kubernetes, portable, ecosystem support. Both support Fargate (serverless) and EC2 launch types. ECS is simpler; EKS for K8s shops.",
+    "tags": ["ecs", "eks", "containers"],
+    "difficulty": 2
+  },
+  {
+    "id": "cloudformation-key-concepts",
+    "domain": "CloudFormation & IaC",
+    "title": "CloudFormation Key Concepts",
+    "body": "Templates → Stacks → Resources. Change Sets preview changes before applying. Drift detection finds manual changes. StackSets deploy across accounts/regions. Nested stacks for modular templates. DeletionPolicy=Retain to protect resources.",
+    "tags": ["cloudformation", "iac"],
+    "difficulty": 2
+  },
+  {
+    "id": "cloudwatch-vs-cloudtrail",
+    "domain": "Monitoring & Logging",
+    "title": "CloudWatch vs CloudTrail",
+    "body": "CloudWatch = metrics, alarms, logs, dashboards (performance monitoring). CloudTrail = API call audit log (who did what, when). CloudWatch watches resources; CloudTrail audits actions. Both are critical for security compliance.",
+    "tags": ["cloudwatch", "cloudtrail", "monitoring"],
+    "difficulty": 1
+  },
+  {
+    "id": "kms-envelope-encryption",
+    "domain": "Security & Compliance",
+    "title": "KMS Envelope Encryption",
+    "body": "KMS generates a data key → data key encrypts your data → KMS master key encrypts the data key. Store encrypted data key alongside encrypted data. Decrypt: KMS decrypts the data key, then you use it to decrypt data. Limits API calls.",
+    "tags": ["kms", "encryption", "security"],
+    "difficulty": 3
+  },
+  {
+    "id": "auto-scaling-policies",
+    "domain": "High Availability",
+    "title": "Auto Scaling Policies",
+    "body": "Target tracking (keep metric at target, e.g. CPU=50%), Step scaling (alarm → add N instances), Simple scaling (alarm → action, cooldown), Scheduled (time-based). Predictive scaling uses ML. Target tracking is simplest and most common.",
+    "tags": ["auto-scaling", "ha", "ec2"],
+    "difficulty": 2
+  },
+  {
+    "id": "cost-allocation-tags",
+    "domain": "Cost Optimization",
+    "title": "Cost Allocation Tags",
+    "body": "AWS-generated tags (aws:createdBy) and user-defined tags help track costs. Activate in Billing → Cost Allocation Tags. Use with Cost Explorer for per-project/team/env breakdowns. Tag everything for visibility.",
+    "tags": ["cost", "tags", "billing"],
+    "difficulty": 1
+  },
+  {
+    "id": "s3-transfer-acceleration",
+    "domain": "S3",
+    "title": "S3 Transfer Acceleration",
+    "body": "Routes uploads through the nearest CloudFront edge PoP, then over AWS backbone to the bucket. Best for long-distance or large transfers. Enable per-bucket. Uses distinct endpoint: bucketname.s3-accelerate.amazonaws.com.",
+    "tags": ["s3", "networking", "performance"],
+    "difficulty": 2
+  },
+  {
+    "id": "vpc-endpoints",
+    "domain": "VPC & Networking",
+    "title": "VPC Endpoints",
+    "body": "Gateway endpoints for S3 and DynamoDB (free, route table entry). Interface endpoints (PrivateLink) for 100+ services (ENI in subnet, costs money). Both keep traffic inside the AWS network, avoiding NAT/IGW. Use for security and cost.",
+    "tags": ["vpc", "endpoints", "networking"],
+    "difficulty": 2
+  },
+  {
+    "id": "dynamodb-capacity-modes",
+    "domain": "RDS & Databases",
+    "title": "DynamoDB Capacity Modes",
+    "body": "Provisioned: set RCU/WCU, pay for capacity. On-demand: pay per request, auto-scales. Provisioned + Auto Scaling is cheapest for predictable workloads. On-demand for spiky/unknown patterns. Can switch once per 24h.",
+    "tags": ["dynamodb", "databases", "cost"],
+    "difficulty": 2
+  },
+  {
+    "id": "elb-types",
+    "domain": "High Availability",
+    "title": "ELB Types",
+    "body": "ALB: Layer 7, HTTP/HTTPS, path/host routing, WAF integration. NLB: Layer 4, ultra-low latency, static IPs, TLS termination. GLB: Layer 3, transparent gateway for 3rd-party appliances. CLB: legacy, don't use for new apps.",
+    "tags": ["elb", "networking", "ha"],
+    "difficulty": 2
+  },
+  {
+    "id": "ebs-volume-types",
+    "domain": "EC2",
+    "title": "EBS Volume Types",
+    "body": "gp3: baseline 3000 IOPS (general purpose). io2: up to 64K IOPS (critical DBs). st1: throughput HDD (big data). sc1: cold HDD (infrequent). gp3 is default. io2 Block Express for highest performance. Only gp/io can be boot volumes.",
+    "tags": ["ebs", "ec2", "storage"],
+    "difficulty": 2
+  },
+  {
+    "id": "iam-roles-vs-users",
+    "domain": "IAM",
+    "title": "IAM Roles vs Users",
+    "body": "Users have permanent credentials (password + access keys). Roles provide temporary credentials via STS AssumeRole. Use roles for EC2, Lambda, cross-account access. Never embed access keys in code. Service-linked roles for AWS services.",
+    "tags": ["iam", "security"],
+    "difficulty": 1
+  },
+  {
+    "id": "s3-encryption",
+    "domain": "S3",
+    "title": "S3 Encryption Options",
+    "body": "SSE-S3: AWS-managed keys (default). SSE-KMS: customer-managed KMS keys (audit trail, rotation). SSE-C: customer-provided keys (you manage). Client-side: encrypt before upload. Bucket policies can enforce encryption. Default encryption is now mandatory.",
+    "tags": ["s3", "encryption", "security"],
+    "difficulty": 2
+  },
+  {
+    "id": "nacl-vs-sg",
+    "domain": "VPC & Networking",
+    "title": "NACLs vs Security Groups",
+    "body": "SGs: stateful, allow rules only, instance-level, evaluate all rules. NACLs: stateless, allow+deny rules, subnet-level, rules evaluated in order. Use SGs as primary defense, NACLs as optional subnet boundary guard.",
+    "tags": ["vpc", "security", "networking"],
+    "difficulty": 2
+  },
+  {
+    "id": "elasticache-redis-vs-memcached",
+    "domain": "RDS & Databases",
+    "title": "ElastiCache: Redis vs Memcached",
+    "body": "Redis: persistence, replication, pub/sub, Lua scripting, data structures, Multi-AZ. Memcached: multi-threaded, simpler, no persistence, sharding. Redis for most cases; Memcached only if you need simplest caching or multi-threaded.",
+    "tags": ["elasticache", "caching", "databases"],
+    "difficulty": 2
+  },
+  {
+    "id": "api-gateway-types",
+    "domain": "Lambda & Serverless",
+    "title": "API Gateway Types",
+    "body": "REST API: full-featured, caching, WAF, usage plans. HTTP API: cheaper, faster, simpler, JWT auth, no caching. WebSocket API: real-time two-way. Use HTTP API for simple Lambda proxies; REST API for enterprise features.",
+    "tags": ["api-gateway", "serverless"],
+    "difficulty": 2
+  },
+  {
+    "id": "global-accelerator",
+    "domain": "CloudFront & Caching",
+    "title": "Global Accelerator vs CloudFront",
+    "body": "CloudFront: CDN for cacheable content (static + dynamic), edge caching. Global Accelerator: TCP/UDP proxy using AWS backbone, for non-cacheable apps (gaming, IoT, VoIP). GA gives static IPs; CloudFront gives distribution domain.",
+    "tags": ["global-accelerator", "cloudfront", "networking"],
+    "difficulty": 3
+  },
+  {
+    "id": "sns-fanout-pattern",
+    "domain": "SQS, SNS, SES",
+    "title": "SNS Fan-out Pattern",
+    "body": "Publish to SNS topic → multiple SQS queues subscribe → each queue processes independently. Decouples producers from consumers. Add/remove subscribers without changing publisher. Combine with SQS FIFO for ordered fan-out.",
+    "tags": ["sns", "sqs", "architecture"],
+    "difficulty": 2
+  },
+  {
+    "id": "s3-lifecycle-rules",
+    "domain": "S3",
+    "title": "S3 Lifecycle Rules",
+    "body": "Transition actions move objects between storage classes on a schedule. Expiration actions delete objects after a period. Can filter by prefix or tags. Minimum 30 days before transition to IA/Glacier. Use for automatic cost optimization.",
+    "tags": ["s3", "cost", "lifecycle"],
+    "difficulty": 1
+  },
+  {
+    "id": "aws-organizations-scps",
+    "domain": "IAM",
+    "title": "AWS Organizations & SCPs",
+    "body": "SCPs set maximum permissions for OU/accounts — they don't grant, they restrict. Root account in org is immune. SCPs intersect with IAM policies. Use deny-list or allow-list strategy. FullAWSAccess SCP is default.",
+    "tags": ["organizations", "scp", "iam"],
+    "difficulty": 3
+  },
+  {
+    "id": "placement-groups",
+    "domain": "EC2",
+    "title": "EC2 Placement Groups",
+    "body": "Cluster: single AZ, low latency, high throughput (HPC). Spread: distinct hardware, max 7 per AZ (critical instances). Partition: logical segments on separate racks (Hadoop, Cassandra). Choose based on HA vs performance needs.",
+    "tags": ["ec2", "placement", "ha"],
+    "difficulty": 2
+  },
+  {
+    "id": "aurora-features",
+    "domain": "RDS & Databases",
+    "title": "Aurora Key Features",
+    "body": "6 copies across 3 AZs, self-healing storage, up to 15 read replicas with ms replication, auto-scaling, Global Database for cross-region DR (<1s replication), Serverless v2 for variable workloads. Compatible with MySQL and PostgreSQL.",
+    "tags": ["aurora", "rds", "databases"],
+    "difficulty": 2
+  },
+  {
+    "id": "waf-shield",
+    "domain": "Security & Compliance",
+    "title": "WAF vs Shield",
+    "body": "WAF: Layer 7 firewall, custom rules (SQL injection, XSS, rate limiting, geo blocks). Shield Standard: free DDoS protection for all AWS resources. Shield Advanced: paid, DDoS response team, cost protection, enhanced monitoring for ALB/CloudFront/Route53.",
+    "tags": ["waf", "shield", "security"],
+    "difficulty": 2
+  },
+  {
+    "id": "step-functions",
+    "domain": "Lambda & Serverless",
+    "title": "Step Functions Workflows",
+    "body": "Standard workflows: long-running (up to 1 year), exactly-once, full history. Express workflows: short (5min), at-least-once/at-most-once, high volume. Visual workflow designer. States: Task, Choice, Wait, Parallel, Map, Pass, Succeed, Fail.",
+    "tags": ["step-functions", "serverless", "orchestration"],
+    "difficulty": 2
+  },
+  {
+    "id": "kinesis-streams-vs-firehose",
+    "domain": "SQS, SNS, SES",
+    "title": "Kinesis Streams vs Firehose",
+    "body": "Streams: real-time, custom consumers, 1-365 day retention, manage shards. Firehose: near real-time, auto-delivery to S3/Redshift/OpenSearch/Splunk, no shards to manage, built-in transformation. Streams for custom; Firehose for delivery.",
+    "tags": ["kinesis", "streaming"],
+    "difficulty": 2
+  },
+  {
+    "id": "nat-gw-vs-nat-instance",
+    "domain": "VPC & Networking",
+    "title": "NAT Gateway vs NAT Instance",
+    "body": "NAT Gateway: managed, scalable, HA in AZ, no SGs, higher throughput (45 Gbps). NAT Instance: EC2 you manage, SGs apply, can be bastion, cheaper at small scale. Always prefer NAT Gateway for production. Need one per AZ for HA.",
+    "tags": ["vpc", "nat", "networking"],
+    "difficulty": 1
+  },
+  {
+    "id": "s3-replication",
+    "domain": "S3",
+    "title": "S3 Replication (CRR & SRR)",
+    "body": "CRR: cross-region for compliance/DR/latency. SRR: same-region for log aggregation/env replication. Must enable versioning on both buckets. Only new objects replicate (use S3 Batch for existing). Can replicate to different account.",
+    "tags": ["s3", "replication", "dr"],
+    "difficulty": 2
+  },
+  {
+    "id": "secrets-manager-vs-ssm",
+    "domain": "Security & Compliance",
+    "title": "Secrets Manager vs SSM Parameter Store",
+    "body": "Secrets Manager: auto-rotation, cross-account sharing, RDS/Redshift integration, costs per secret. SSM Parameter Store: free tier (standard), manual rotation, hierarchical, no native rotation. Use Secrets Manager for DB creds; SSM for config.",
+    "tags": ["secrets", "ssm", "security"],
+    "difficulty": 2
+  },
+  {
+    "id": "cloudformation-drift",
+    "domain": "CloudFormation & IaC",
+    "title": "CloudFormation Drift Detection",
+    "body": "Detects manual changes to stack resources that differ from template. Run drift detection → shows IN_SYNC, MODIFIED, or DELETED. Not all resources support drift. Use Import to bring manually-created resources under management.",
+    "tags": ["cloudformation", "iac", "drift"],
+    "difficulty": 2
+  },
+  {
+    "id": "reserved-vs-savings-plans",
+    "domain": "Cost Optimization",
+    "title": "Reserved Instances vs Savings Plans",
+    "body": "RIs: specific instance type/region, 1 or 3 year, up to 72% off. Savings Plans: flexible (Compute SP = any instance/region/OS; EC2 SP = specific family/region). Compute SP is most flexible. Both require commitment. Use Cost Explorer recommendations.",
+    "tags": ["cost", "reserved", "savings"],
+    "difficulty": 2
+  },
+  {
+    "id": "eventbridge",
+    "domain": "SQS, SNS, SES",
+    "title": "EventBridge (CloudWatch Events)",
+    "body": "Default event bus receives AWS service events. Custom bus for your apps. Partner bus for SaaS. Rules match patterns → targets (Lambda, SQS, Step Functions, etc). Schema registry for discovery. Archive & replay events. Cron/rate scheduling.",
+    "tags": ["eventbridge", "events", "serverless"],
+    "difficulty": 2
+  },
+  {
+    "id": "direct-connect",
+    "domain": "VPC & Networking",
+    "title": "AWS Direct Connect",
+    "body": "Dedicated network connection from on-prem to AWS. 1/10/100 Gbps. Consistent low latency. Private VIF for VPC, Public VIF for AWS public services. Direct Connect Gateway for multi-region. LAG for aggregation. Takes weeks to provision.",
+    "tags": ["direct-connect", "networking", "hybrid"],
+    "difficulty": 3
+  },
+  {
+    "id": "config-rules",
+    "domain": "Monitoring & Logging",
+    "title": "AWS Config Rules",
+    "body": "Continuously evaluates resource configurations against rules. Managed rules (e.g. encrypted-volumes, restricted-ssh) or custom Lambda rules. Records configuration changes over time. Remediation actions via SSM Automation. Required for compliance.",
+    "tags": ["config", "compliance", "monitoring"],
+    "difficulty": 2
+  },
+  {
+    "id": "efs-vs-fsx",
+    "domain": "EC2",
+    "title": "EFS vs FSx",
+    "body": "EFS: managed NFS, Linux, elastic, multi-AZ, lifecycle management. FSx for Windows: SMB, AD integration. FSx for Lustre: HPC, ML, S3 integration. FSx for NetApp ONTAP: multi-protocol (NFS+SMB+iSCSI). Choose based on OS and protocol needs.",
+    "tags": ["efs", "fsx", "storage"],
+    "difficulty": 2
+  },
+  {
+    "id": "cognito",
+    "domain": "Security & Compliance",
+    "title": "Cognito User Pools vs Identity Pools",
+    "body": "User Pools: authentication (sign-up, sign-in, MFA, social/SAML federation), returns JWT. Identity Pools: authorization (exchange JWT for temporary AWS credentials via STS). Use User Pools for auth; Identity Pools for AWS resource access.",
+    "tags": ["cognito", "auth", "security"],
+    "difficulty": 2
+  },
+  {
+    "id": "fargate",
+    "domain": "ECS & EKS",
+    "title": "Fargate — Serverless Containers",
+    "body": "No EC2 to manage. Define CPU/memory per task. Pay per vCPU + memory/second. Works with ECS and EKS. No SSH access to underlying host. Supports EFS but not EBS. Use for variable workloads; EC2 launch type for GPU or sustained baseline.",
+    "tags": ["fargate", "ecs", "serverless"],
+    "difficulty": 2
+  },
+  {
+    "id": "x-ray",
+    "domain": "Monitoring & Logging",
+    "title": "AWS X-Ray",
+    "body": "Distributed tracing for microservices. Traces requests through API Gateway → Lambda → DynamoDB etc. Service map visualization. Identifies bottlenecks and errors. SDK instruments code. Daemon collects and sends trace segments. Integrates with CloudWatch.",
+    "tags": ["xray", "tracing", "monitoring"],
+    "difficulty": 2
+  },
+  {
+    "id": "s3-access-points",
+    "domain": "S3",
+    "title": "S3 Access Points",
+    "body": "Named network endpoints with dedicated access policies. Simplify managing bucket access for shared datasets. Each access point has its own DNS name, ARN, and policy. VPC-only access points restrict to private network. Simplifies complex bucket policies.",
+    "tags": ["s3", "access", "networking"],
+    "difficulty": 2
+  },
+  {
+    "id": "redshift",
+    "domain": "RDS & Databases",
+    "title": "Redshift Overview",
+    "body": "Columnar data warehouse, MPP architecture. Spectrum queries S3 data in-place. Concurrency Scaling adds transient clusters. RA3 nodes decouple compute/storage. Redshift Serverless for ad hoc. AQUA for hardware-accelerated caching. Not for OLTP.",
+    "tags": ["redshift", "analytics", "databases"],
+    "difficulty": 2
+  },
+  {
+    "id": "cloudfront-signed-urls",
+    "domain": "CloudFront & Caching",
+    "title": "CloudFront Signed URLs vs Cookies",
+    "body": "Signed URLs: one URL per file, with expiry and IP restriction. Signed Cookies: access to multiple files (e.g. paid content area). Use Trusted Key Groups (recommended) or root Trusted Signers. OAC restricts S3 to CloudFront only.",
+    "tags": ["cloudfront", "security", "signed"],
+    "difficulty": 2
+  },
+  {
+    "id": "macie",
+    "domain": "Security & Compliance",
+    "title": "Amazon Macie",
+    "body": "ML-powered service that discovers, classifies, and protects sensitive data in S3. Identifies PII, financial data, credentials. Automated alerts via EventBridge. Helps meet GDPR/HIPAA compliance. Runs on S3 inventories.",
+    "tags": ["macie", "security", "compliance"],
+    "difficulty": 2
+  },
+  {
+    "id": "spot-instances",
+    "domain": "Cost Optimization",
+    "title": "EC2 Spot Instances",
+    "body": "Up to 90% off On-Demand. AWS can reclaim with 2-min warning. Use for fault-tolerant workloads: batch, data processing, CI/CD, stateless services. Spot Fleet manages pools. Spot Block for 1-6 hour guaranteed. Define max price to control cost.",
+    "tags": ["spot", "ec2", "cost"],
+    "difficulty": 2
+  },
+  {
+    "id": "rds-proxy",
+    "domain": "RDS & Databases",
+    "title": "RDS Proxy",
+    "body": "Managed connection pooler for RDS/Aurora. Reduces failover time by 66%. Handles connection surges from Lambda. IAM auth support. Keeps idle connections alive. Multi-AZ aware. Per-proxy costs. Best with Lambda or many short-lived connections.",
+    "tags": ["rds", "proxy", "lambda"],
+    "difficulty": 2
+  },
+  {
+    "id": "cloudwatch-alarms",
+    "domain": "Monitoring & Logging",
+    "title": "CloudWatch Alarms",
+    "body": "Metric alarm: watches single metric. Composite alarm: combines multiple alarms (AND/OR). States: OK, ALARM, INSUFFICIENT_DATA. Actions: SNS, Auto Scaling, EC2 actions. Evaluation period × datapoints-to-alarm defines sensitivity.",
+    "tags": ["cloudwatch", "alarms", "monitoring"],
+    "difficulty": 1
+  },
+  {
+    "id": "storage-gateway",
+    "domain": "S3",
+    "title": "Storage Gateway Types",
+    "body": "S3 File Gateway: NFS/SMB to S3. FSx File Gateway: SMB + AD to FSx Windows. Volume Gateway (Stored): full local copy + async S3 backup. Volume Gateway (Cached): primary in S3, cache local. Tape Gateway: virtual tape library to S3/Glacier.",
+    "tags": ["storage-gateway", "hybrid", "s3"],
+    "difficulty": 2
+  },
+  {
+    "id": "sam",
+    "domain": "CloudFormation & IaC",
+    "title": "AWS SAM (Serverless Application Model)",
+    "body": "Extension of CloudFormation for serverless. Simplified syntax: AWS::Serverless::Function, ::Api, ::Table. sam build/deploy/local for dev-test. Transforms to full CFn on deploy. Supports local Lambda testing. Uses SAM CLI.",
+    "tags": ["sam", "serverless", "iac"],
+    "difficulty": 2
+  },
+  {
+    "id": "inspector",
+    "domain": "Security & Compliance",
+    "title": "Amazon Inspector",
+    "body": "Automated vulnerability assessment for EC2, Lambda, and ECR images. Continuously scans for software CVEs, network exposure, and unpatched packages. Findings in Security Hub. Agent-based (EC2) or agentless (ECR/Lambda). Part of security baseline.",
+    "tags": ["inspector", "security", "vulnerability"],
+    "difficulty": 2
+  },
+  {
+    "id": "datasync-vs-snowball",
+    "domain": "S3",
+    "title": "DataSync vs Snow Family",
+    "body": "DataSync: online transfer agent, NFS/SMB/S3/EFS, scheduled transfers, encryption, bandwidth throttling. Snowball Edge: physical device, 80TB, offline transfer. Snowcone: 8TB portable. Snowmobile: 100PB truck. Use DataSync if bandwidth allows; Snow for massive offline.",
+    "tags": ["datasync", "snowball", "migration"],
+    "difficulty": 2
+  },
+  {
+    "id": "sqs-fifo",
+    "domain": "SQS, SNS, SES",
+    "title": "SQS FIFO Queues",
+    "body": "Guaranteed ordering by message group ID. Exactly-once delivery (deduplication by ID or content). Max 3000 msg/s with batching, 300 without. Queue name must end in .fifo. Use when order matters (transactions, commands). Higher latency than Standard.",
+    "tags": ["sqs", "fifo", "messaging"],
+    "difficulty": 2
+  },
+  {
+    "id": "vpn-connection",
+    "domain": "VPC & Networking",
+    "title": "AWS Site-to-Site VPN",
+    "body": "Encrypted IPSec tunnel over internet between VGW (AWS) and CGW (on-prem). Two tunnels per connection for HA. Accelerated VPN uses Global Accelerator backbone. Max ~1.25 Gbps per tunnel. Cheaper than Direct Connect. Quick to provision.",
+    "tags": ["vpn", "networking", "hybrid"],
+    "difficulty": 2
+  },
+  {
+    "id": "guardduty",
+    "domain": "Security & Compliance",
+    "title": "Amazon GuardDuty",
+    "body": "Intelligent threat detection using ML. Analyses VPC Flow Logs, DNS logs, CloudTrail events, S3 data events, EKS audit logs. Detects crypto mining, credential compromise, data exfiltration. Findings to EventBridge for automated response.",
+    "tags": ["guardduty", "security", "threat"],
+    "difficulty": 2
+  },
+  {
+    "id": "backup",
+    "domain": "High Availability",
+    "title": "AWS Backup",
+    "body": "Centralized backup service for EBS, RDS, DynamoDB, EFS, FSx, EC2, S3, etc. Backup plans define schedules and retention. Cross-region and cross-account backup vaults. PITR for supported services. Compliance via Backup Audit Manager.",
+    "tags": ["backup", "dr", "ha"],
+    "difficulty": 1
+  }
+]

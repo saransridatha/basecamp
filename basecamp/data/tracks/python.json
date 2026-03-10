@@ -1,0 +1,162 @@
+[
+  {
+    "id": "py-gil",
+    "domain": "Concurrency",
+    "title": "The GIL (Global Interpreter Lock)",
+    "body": "CPython's GIL allows only one thread to execute bytecode at a time. CPU-bound threads don't parallelize — use multiprocessing or C extensions. I/O-bound threads still benefit (GIL releases during I/O). asyncio sidesteps it with cooperative concurrency. Free-threaded Python (3.13+) experiments with removing it.",
+    "tags": ["gil", "concurrency", "cpython"],
+    "difficulty": 3
+  },
+  {
+    "id": "py-generators",
+    "domain": "Core Language",
+    "title": "Generators & yield",
+    "body": "Generators produce values lazily with yield. They're iterators that don't store the full sequence in memory. send() pushes values in, throw() injects exceptions. Generator expressions: (x**2 for x in range(10)). Use for large datasets, pipelines, and infinite sequences.",
+    "tags": ["generators", "iterators", "lazy"],
+    "difficulty": 2
+  },
+  {
+    "id": "py-decorators",
+    "domain": "Core Language",
+    "title": "Decorators & Closures",
+    "body": "@decorator is syntactic sugar for fn = decorator(fn). Decorators wrap functions to add behavior (logging, auth, caching). Use functools.wraps to preserve metadata. Class decorators modify classes. Stacked decorators apply bottom-up. Common: @lru_cache, @property, @staticmethod.",
+    "tags": ["decorators", "closures", "functions"],
+    "difficulty": 2
+  },
+  {
+    "id": "py-dataclasses",
+    "domain": "Data Modeling",
+    "title": "dataclasses vs NamedTuple vs attrs",
+    "body": "@dataclass auto-generates __init__, __repr__, __eq__. frozen=True for immutability. NamedTuple is immutable and lightweight (tuple subclass). attrs is the superpowered third-party alternative with validators, converters, slots by default. Pydantic validates at runtime with type coercion.",
+    "tags": ["dataclasses", "namedtuple", "attrs"],
+    "difficulty": 1
+  },
+  {
+    "id": "py-context-managers",
+    "domain": "Core Language",
+    "title": "Context Managers & `with`",
+    "body": "with statement calls __enter__ and __exit__ for resource management. contextlib.contextmanager lets you write them as generators with a single yield. asynccontextmanager for async. ExitStack manages dynamic number of context managers. Ensures cleanup even on exceptions.",
+    "tags": ["context-managers", "with", "resources"],
+    "difficulty": 2
+  },
+  {
+    "id": "py-slots",
+    "domain": "Performance",
+    "title": "__slots__ for Memory",
+    "body": "__slots__ replaces __dict__ with a fixed tuple of attribute names. Saves ~40% memory per instance. Prevents dynamic attribute creation. Gotcha: must redeclare in subclasses. Incompatible with multiple inheritance with conflicting slots. dataclass(slots=True) since 3.10.",
+    "tags": ["slots", "memory", "optimization"],
+    "difficulty": 2
+  },
+  {
+    "id": "py-asyncio",
+    "domain": "Concurrency",
+    "title": "asyncio Event Loop",
+    "body": "Single-threaded cooperative multitasking. async def creates coroutines, await suspends them. asyncio.gather() runs concurrently, asyncio.create_task() schedules. Never block the loop with sync I/O — use run_in_executor(). asyncio.Queue for producer/consumer. uvloop is a faster drop-in loop.",
+    "tags": ["asyncio", "async", "concurrency"],
+    "difficulty": 2
+  },
+  {
+    "id": "py-descriptors",
+    "domain": "Advanced OOP",
+    "title": "Descriptors Protocol",
+    "body": "Descriptors define __get__, __set__, __delete__ to customize attribute access. property is a descriptor. Data descriptors (__get__ + __set__) take priority over instance __dict__. Non-data descriptors (__get__ only) don't. Classmethod and staticmethod are descriptors too.",
+    "tags": ["descriptors", "oop", "metaprogramming"],
+    "difficulty": 3
+  },
+  {
+    "id": "py-match-statement",
+    "domain": "Core Language",
+    "title": "Structural Pattern Matching",
+    "body": "match/case (3.10+) matches structure, not just values. Capture variables, match types (case Point(x, y)), use guards (case x if x > 0), OR patterns (case 'yes' | 'y'), wildcards (_). Sequence patterns: case [first, *rest]. Mapping patterns: case {'key': value}.",
+    "tags": ["match", "pattern-matching", "3.10"],
+    "difficulty": 2
+  },
+  {
+    "id": "py-type-hints",
+    "domain": "Typing",
+    "title": "Modern Type Hints",
+    "body": "PEP 604: int | str instead of Union. PEP 585: list[int] instead of List[int]. TypeVar for generics. Protocol for structural subtyping (duck typing with types). TypedDict for dict shapes. ParamSpec and Concatenate for decorator typing. Types are NOT enforced at runtime — use mypy/pyright.",
+    "tags": ["typing", "type-hints", "mypy"],
+    "difficulty": 2
+  },
+  {
+    "id": "py-testing",
+    "domain": "Testing",
+    "title": "pytest Patterns",
+    "body": "Fixtures (@pytest.fixture) inject test dependencies. conftest.py shares fixtures across files. Parametrize: @pytest.mark.parametrize('input,expected', [...]). monkeypatch replaces attributes/env vars. tmp_path for temp files. -x fails fast, -k filters by name, --cov measures coverage.",
+    "tags": ["pytest", "testing", "fixtures"],
+    "difficulty": 1
+  },
+  {
+    "id": "py-packaging",
+    "domain": "Tooling",
+    "title": "Modern Python Packaging",
+    "body": "pyproject.toml is the standard (PEP 621). setuptools, hatchling, flit, maturin are build backends. pip install -e . for editable installs. Dependencies in [project.dependencies]. Optional deps in [project.optional-dependencies]. Build: python -m build. Publish: twine upload.",
+    "tags": ["packaging", "pyproject", "pip"],
+    "difficulty": 1
+  },
+  {
+    "id": "py-walrus-operator",
+    "domain": "Core Language",
+    "title": "Walrus Operator :=",
+    "body": "Assignment expression (3.8+). Assigns and returns in one expression: if (n := len(data)) > 10. Useful in while loops: while (line := f.readline()). List comprehensions: [y for x in data if (y := f(x)) > 0]. Don't overuse — readability matters.",
+    "tags": ["walrus", "assignment", "3.8"],
+    "difficulty": 1
+  },
+  {
+    "id": "py-abc",
+    "domain": "Advanced OOP",
+    "title": "Abstract Base Classes",
+    "body": "from abc import ABC, abstractmethod. Subclasses MUST implement abstract methods or they can't be instantiated. Use for defining interfaces/contracts. collections.abc has Iterable, Mapping, Sequence etc. register() adds virtual subclasses. __subclasshook__ customizes isinstance checks.",
+    "tags": ["abc", "interfaces", "oop"],
+    "difficulty": 2
+  },
+  {
+    "id": "py-import-system",
+    "domain": "Internals",
+    "title": "Import System & sys.path",
+    "body": "import searches sys.path in order: script dir, PYTHONPATH, site-packages. Packages need __init__.py (or are namespace packages without). Relative imports: from . import sibling, from .. import parent. importlib for dynamic imports. __all__ controls 'from mod import *'. -m flag runs as __main__.",
+    "tags": ["imports", "modules", "sys.path"],
+    "difficulty": 2
+  },
+  {
+    "id": "py-concurrency-primitives",
+    "domain": "Concurrency",
+    "title": "Threading vs Multiprocessing vs Asyncio",
+    "body": "Threading: shared memory, GIL-limited for CPU, good for I/O. Multiprocessing: separate memory spaces, true parallelism, higher overhead (pickling). Asyncio: single thread, cooperative, best for many I/O connections. concurrent.futures provides a unified interface for threads and processes.",
+    "tags": ["threading", "multiprocessing", "concurrency"],
+    "difficulty": 2
+  },
+  {
+    "id": "py-dunder-methods",
+    "domain": "Core Language",
+    "title": "Essential Dunder Methods",
+    "body": "__repr__ for debugging, __str__ for display. __eq__ + __hash__ for dict keys. __lt__ etc. + @functools.total_ordering for comparison. __enter__/__exit__ for context managers. __getitem__ makes objects subscriptable. __call__ makes instances callable. __init_subclass__ hooks into subclassing.",
+    "tags": ["dunder", "magic-methods", "oop"],
+    "difficulty": 2
+  },
+  {
+    "id": "py-memory-model",
+    "domain": "Internals",
+    "title": "Python Memory Model",
+    "body": "Everything is an object on the heap. Variables are references (pointers). Small ints (-5 to 256) and short strings are interned. Garbage collection: reference counting + generational cycle detector. weakref avoids preventing GC. sys.getsizeof() for object size. tracemalloc for memory profiling.",
+    "tags": ["memory", "gc", "internals"],
+    "difficulty": 3
+  },
+  {
+    "id": "py-itertools",
+    "domain": "Standard Library",
+    "title": "itertools Essentials",
+    "body": "chain (concatenate iterables), islice (lazy slicing), groupby (group consecutive), product/permutations/combinations (combinatorics), cycle/repeat (infinite), starmap (unpack args), tee (duplicate iterator). accumulate for running totals. All lazy — constant memory.",
+    "tags": ["itertools", "stdlib", "functional"],
+    "difficulty": 1
+  },
+  {
+    "id": "py-pathlib",
+    "domain": "Standard Library",
+    "title": "pathlib over os.path",
+    "body": "Path objects replace string manipulation: Path('a') / 'b' / 'c'. .exists(), .is_file(), .read_text(), .write_text(). .glob('**/*.py') for recursive search. .resolve() for absolute paths. .stem (name no ext), .suffix (.py), .parent. Works cross-platform. Accepted by most stdlib functions.",
+    "tags": ["pathlib", "files", "stdlib"],
+    "difficulty": 1
+  }
+]

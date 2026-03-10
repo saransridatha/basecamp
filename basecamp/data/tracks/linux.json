@@ -1,0 +1,162 @@
+[
+  {
+    "id": "linux-file-permissions",
+    "domain": "Filesystem",
+    "title": "File Permissions (rwx)",
+    "body": "Three permission groups: owner, group, other. Each has read (4), write (2), execute (1). chmod 755 = rwxr-xr-x. SUID (4xxx) runs as file owner, SGID (2xxx) inherits group, sticky bit (1xxx) restricts deletion in shared dirs.",
+    "tags": ["permissions", "chmod", "filesystem"],
+    "difficulty": 1
+  },
+  {
+    "id": "linux-process-signals",
+    "domain": "Processes",
+    "title": "Process Signals",
+    "body": "SIGTERM (15) asks politely, SIGKILL (9) forces death (can't be caught), SIGHUP (1) reloads config or kills terminal children, SIGSTOP/SIGCONT pause and resume. kill -l lists all. Trap signals in scripts with `trap`.",
+    "tags": ["signals", "processes", "kill"],
+    "difficulty": 2
+  },
+  {
+    "id": "linux-systemd-units",
+    "domain": "Init & Services",
+    "title": "systemd Unit Files",
+    "body": "Unit files live in /etc/systemd/system/ (admin) or /usr/lib/systemd/system/ (packages). Key sections: [Unit] for deps, [Service] for ExecStart/Type/Restart, [Install] for WantedBy. `systemctl daemon-reload` after editing. Type=simple vs forking vs oneshot.",
+    "tags": ["systemd", "services", "init"],
+    "difficulty": 2
+  },
+  {
+    "id": "linux-proc-filesystem",
+    "domain": "Filesystem",
+    "title": "/proc Virtual Filesystem",
+    "body": "/proc is a virtual FS exposing kernel/process info. /proc/cpuinfo, /proc/meminfo, /proc/<pid>/status. /proc/sys/ has tunable kernel params (sysctl). /proc/net/ has network stats. Nothing is stored on disk — generated on read.",
+    "tags": ["proc", "kernel", "filesystem"],
+    "difficulty": 2
+  },
+  {
+    "id": "linux-iptables-nftables",
+    "domain": "Networking",
+    "title": "iptables / nftables",
+    "body": "iptables: chains (INPUT, OUTPUT, FORWARD) in tables (filter, nat, mangle). Rules evaluated top-down, first match wins. nftables is the modern replacement — unified syntax, better performance, atomic rule updates. firewalld wraps both with zones.",
+    "tags": ["firewall", "iptables", "nftables", "networking"],
+    "difficulty": 3
+  },
+  {
+    "id": "linux-lvm",
+    "domain": "Storage",
+    "title": "Logical Volume Manager (LVM)",
+    "body": "Physical Volumes (PV) → Volume Groups (VG) → Logical Volumes (LV). Allows resizing, snapshots, striping without unmounting. pvs/vgs/lvs for listing. lvextend + resize2fs (ext4) or xfs_growfs (XFS) to grow online.",
+    "tags": ["lvm", "storage", "filesystem"],
+    "difficulty": 2
+  },
+  {
+    "id": "linux-namespaces",
+    "domain": "Containers & Isolation",
+    "title": "Linux Namespaces",
+    "body": "Namespaces isolate resources: PID (process trees), NET (network stacks), MNT (mount points), UTS (hostname), IPC (inter-process), USER (uid mapping), CGROUP. Containers = namespaces + cgroups. unshare creates them, nsenter joins them.",
+    "tags": ["namespaces", "containers", "isolation"],
+    "difficulty": 3
+  },
+  {
+    "id": "linux-cgroups",
+    "domain": "Containers & Isolation",
+    "title": "Control Groups (cgroups)",
+    "body": "cgroups limit and account for resource usage: CPU, memory, I/O, PIDs. v2 has a unified hierarchy (/sys/fs/cgroup/). Docker/systemd use them. Set memory.max, cpu.max. OOM killer triggers when memory limit is hit.",
+    "tags": ["cgroups", "containers", "resources"],
+    "difficulty": 3
+  },
+  {
+    "id": "linux-ssh-config",
+    "domain": "Networking",
+    "title": "SSH Config & Keys",
+    "body": "~/.ssh/config defines Host aliases with User, Port, IdentityFile, ProxyJump. ssh-keygen -t ed25519 for modern keys. ssh-agent caches passphrases. authorized_keys on server, known_hosts on client. ProxyJump chains through bastions.",
+    "tags": ["ssh", "networking", "security"],
+    "difficulty": 1
+  },
+  {
+    "id": "linux-package-managers",
+    "domain": "Package Management",
+    "title": "Package Managers: dnf vs apt",
+    "body": "RPM-based (Fedora/RHEL): dnf install, dnf search, rpm -qa. DEB-based (Debian/Ubuntu): apt install, apt search, dpkg -l. Both resolve dependencies. dnf has built-in module streams. apt-mark hold pins versions. Flatpak/Snap are distro-agnostic.",
+    "tags": ["dnf", "apt", "packages"],
+    "difficulty": 1
+  },
+  {
+    "id": "linux-disk-io",
+    "domain": "Storage",
+    "title": "Disk I/O Monitoring",
+    "body": "iostat -x shows device util%, await (latency), r/w per second. iotop shows per-process I/O. /proc/diskstats has raw counters. High await + high util% = bottleneck. Schedulers: mq-deadline, bfq (rotational), none (NVMe). Tune with ionice.",
+    "tags": ["io", "storage", "monitoring"],
+    "difficulty": 2
+  },
+  {
+    "id": "linux-journalctl",
+    "domain": "Init & Services",
+    "title": "journalctl Log Queries",
+    "body": "journalctl -u nginx (by unit), -p err (by priority), --since '1 hour ago' (time range), -f (follow), -b (current boot), --disk-usage (storage). Binary format = fast queries. Forward to syslog with ForwardToSyslog=yes. Persistent with Storage=persistent.",
+    "tags": ["journalctl", "logging", "systemd"],
+    "difficulty": 1
+  },
+  {
+    "id": "linux-swap",
+    "domain": "Memory",
+    "title": "Swap & Swappiness",
+    "body": "Swap extends virtual memory to disk. swapon -s to list. vm.swappiness (0-200, default 60) controls how aggressively kernel swaps. zswap compresses pages in RAM before hitting disk. zram creates compressed block devices in memory. OOM killer fires when both RAM and swap are exhausted.",
+    "tags": ["swap", "memory", "kernel"],
+    "difficulty": 2
+  },
+  {
+    "id": "linux-selinux",
+    "domain": "Security",
+    "title": "SELinux Basics",
+    "body": "Mandatory Access Control on RHEL/Fedora. Modes: enforcing, permissive, disabled. getenforce/setenforce. Files have contexts (ls -Z): user:role:type:level. restorecon resets them. Booleans toggle policies: setsebool. audit2why reads denials from /var/log/audit/.",
+    "tags": ["selinux", "security", "mac"],
+    "difficulty": 3
+  },
+  {
+    "id": "linux-find-xargs",
+    "domain": "Shell",
+    "title": "find + xargs Patterns",
+    "body": "find . -name '*.log' -mtime +7 -exec rm {} \\; (one at a time) vs -exec rm {} + (batched). xargs reads stdin: find | xargs -I{} cmd {}. Use -print0 / -0 for filenames with spaces. xargs -P4 for parallel execution. -maxdepth limits recursion.",
+    "tags": ["find", "xargs", "shell"],
+    "difficulty": 1
+  },
+  {
+    "id": "linux-awk-sed",
+    "domain": "Shell",
+    "title": "awk & sed Essentials",
+    "body": "sed 's/old/new/g' for substitution, -i for in-place. awk '{print $2}' for column extraction, -F: for delimiter. awk 'NR>1 && $3>100' for conditional filtering. Combined: pipeline grep | awk | sort | uniq -c for quick log analysis.",
+    "tags": ["awk", "sed", "text-processing"],
+    "difficulty": 2
+  },
+  {
+    "id": "linux-tcp-tuning",
+    "domain": "Networking",
+    "title": "TCP Kernel Tuning",
+    "body": "net.core.somaxconn (listen backlog), net.ipv4.tcp_tw_reuse (TIME_WAIT reuse), tcp_fin_timeout, tcp_keepalive_time. BBR congestion control: net.ipv4.tcp_congestion_control=bbr. ss -s for socket stats. /proc/net/tcp has raw state. Tune via sysctl -w or /etc/sysctl.d/.",
+    "tags": ["tcp", "networking", "tuning"],
+    "difficulty": 3
+  },
+  {
+    "id": "linux-boot-process",
+    "domain": "Init & Services",
+    "title": "Linux Boot Sequence",
+    "body": "UEFI/BIOS → GRUB2 → vmlinuz + initramfs → kernel init → systemd (PID 1) → default.target. dracut rebuilds initramfs. GRUB config: /etc/default/grub + grub2-mkconfig. systemd-analyze blame shows slow units. rescue.target for single-user.",
+    "tags": ["boot", "grub", "systemd"],
+    "difficulty": 2
+  },
+  {
+    "id": "linux-tmpfiles-sysctl",
+    "domain": "Init & Services",
+    "title": "tmpfiles.d & sysctl.d",
+    "body": "systemd-tmpfiles manages temp dirs/files: /etc/tmpfiles.d/*.conf with rules like 'd /run/myapp 0755 root root 30d'. sysctl.d drops in /etc/sysctl.d/*.conf for kernel params. Both applied at boot. systemd-tmpfiles --create and sysctl --system to apply now.",
+    "tags": ["systemd", "tmpfiles", "sysctl"],
+    "difficulty": 2
+  },
+  {
+    "id": "linux-strace-ltrace",
+    "domain": "Debugging",
+    "title": "strace & ltrace",
+    "body": "strace traces system calls: strace -p <pid> -e trace=open,read. ltrace traces library calls. strace -c for summary stats (time per syscall). -f follows forks. Filter with -e trace=network for socket calls. Essential for debugging permission denied, missing files, hangs.",
+    "tags": ["strace", "debugging", "syscalls"],
+    "difficulty": 2
+  }
+]

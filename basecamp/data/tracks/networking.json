@@ -1,0 +1,162 @@
+[
+  {
+    "id": "net-osi-model",
+    "domain": "Fundamentals",
+    "title": "OSI Model Layers",
+    "body": "7 layers: Physical (bits on wire), Data Link (frames, MAC), Network (packets, IP), Transport (segments, TCP/UDP), Session, Presentation, Application. In practice, TCP/IP model collapses to 4: Link, Internet, Transport, Application. Know which protocols live where.",
+    "tags": ["osi", "tcp-ip", "fundamentals"],
+    "difficulty": 1
+  },
+  {
+    "id": "net-subnetting",
+    "domain": "IP Addressing",
+    "title": "Subnetting & CIDR",
+    "body": "CIDR notation: /24 = 256 IPs (254 usable). /25 splits in half (128 each). Each +1 in prefix halves the range. Subnet mask AND with IP gives network address. Private ranges: 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16. Quick math: 2^(32-prefix) = total IPs.",
+    "tags": ["subnetting", "cidr", "ip"],
+    "difficulty": 2
+  },
+  {
+    "id": "net-dns-resolution",
+    "domain": "DNS",
+    "title": "DNS Resolution Flow",
+    "body": "Client → resolver cache → recursive resolver → root (.) → TLD (.com) → authoritative NS → answer. Record types: A (IPv4), AAAA (IPv6), CNAME (alias), MX (mail), NS (nameserver), TXT (verification), SRV (service). TTL controls caching. dig +trace shows the full chain.",
+    "tags": ["dns", "resolution", "records"],
+    "difficulty": 1
+  },
+  {
+    "id": "net-tcp-handshake",
+    "domain": "Transport",
+    "title": "TCP Three-Way Handshake",
+    "body": "SYN → SYN-ACK → ACK establishes connection. FIN → ACK → FIN → ACK tears down (four-way). TIME_WAIT state lasts 2×MSL (prevents old segments from confusing new connections). RST immediately aborts. Window size controls flow. TCP guarantees ordered, reliable delivery.",
+    "tags": ["tcp", "handshake", "transport"],
+    "difficulty": 1
+  },
+  {
+    "id": "net-udp-use-cases",
+    "domain": "Transport",
+    "title": "UDP: When & Why",
+    "body": "No connection, no ordering, no reliability — but fast and low-overhead. Use for: DNS queries, video/audio streaming, gaming, QUIC (HTTP/3 built on UDP). Datagrams can arrive out of order, duplicated, or not at all. Application handles reliability if needed. Header is only 8 bytes.",
+    "tags": ["udp", "transport", "streaming"],
+    "difficulty": 1
+  },
+  {
+    "id": "net-nat",
+    "domain": "IP Addressing",
+    "title": "NAT & PAT",
+    "body": "NAT maps private IPs to public IPs. PAT (port address translation) maps many private IPs to one public IP using different source ports — this is what home routers do. DNAT rewrites destination (port forwarding). SNAT rewrites source. Breaks end-to-end connectivity, complicates P2P.",
+    "tags": ["nat", "pat", "routers"],
+    "difficulty": 2
+  },
+  {
+    "id": "net-tls-handshake",
+    "domain": "Security",
+    "title": "TLS 1.3 Handshake",
+    "body": "TLS 1.3: 1-RTT handshake (down from 2 in 1.2). ClientHello includes key share, ServerHello responds with key share + encrypted extensions. 0-RTT resumption for repeat connections (but replay risk). Only 5 cipher suites. No RSA key exchange — forward secrecy mandatory. Certificates chain to trusted CA.",
+    "tags": ["tls", "ssl", "security"],
+    "difficulty": 3
+  },
+  {
+    "id": "net-bgp",
+    "domain": "Routing",
+    "title": "BGP: Internet's Routing Protocol",
+    "body": "BGP is the path-vector protocol that connects autonomous systems (AS). eBGP between providers, iBGP within. Selects routes by: local preference, AS path length, origin, MED. Route leaks and hijacks happen when someone announces wrong prefixes. RPKI adds cryptographic validation.",
+    "tags": ["bgp", "routing", "autonomous-systems"],
+    "difficulty": 3
+  },
+  {
+    "id": "net-arp",
+    "domain": "Data Link",
+    "title": "ARP: IP to MAC Resolution",
+    "body": "ARP resolves IP → MAC on local network. Broadcast 'who has 192.168.1.1?' → unicast reply with MAC. ARP cache (arp -a) avoids repeated queries. ARP spoofing/poisoning enables MITM attacks. Gratuitous ARP announces changes. IPv6 uses NDP (Neighbor Discovery Protocol) instead.",
+    "tags": ["arp", "mac", "data-link"],
+    "difficulty": 1
+  },
+  {
+    "id": "net-vlan",
+    "domain": "Data Link",
+    "title": "VLANs & Trunking",
+    "body": "VLANs partition a physical switch into isolated broadcast domains. 802.1Q tag adds VLAN ID (1-4094) to frames. Access ports carry one VLAN, trunk ports carry multiple. Inter-VLAN routing needs a Layer 3 device. Native VLAN carries untagged traffic on trunks.",
+    "tags": ["vlan", "switching", "802.1q"],
+    "difficulty": 2
+  },
+  {
+    "id": "net-http2-http3",
+    "domain": "Application",
+    "title": "HTTP/2 & HTTP/3",
+    "body": "HTTP/2: binary framing, multiplexed streams (no head-of-line blocking at HTTP level), header compression (HPACK), server push. HTTP/3: built on QUIC (UDP), eliminates TCP head-of-line blocking, faster connection setup (0-RTT), built-in encryption. Connection migration survives IP changes.",
+    "tags": ["http", "quic", "application"],
+    "difficulty": 2
+  },
+  {
+    "id": "net-traceroute",
+    "domain": "Troubleshooting",
+    "title": "traceroute / mtr",
+    "body": "traceroute sends packets with incrementing TTL (1, 2, 3...). Each hop returns ICMP Time Exceeded, revealing the path. mtr combines traceroute + ping for continuous monitoring with loss% and jitter. Uses: diagnose latency spikes, find routing loops, identify congested hops. Some hops hide behind firewalls (***) .",
+    "tags": ["traceroute", "mtr", "troubleshooting"],
+    "difficulty": 1
+  },
+  {
+    "id": "net-dhcp",
+    "domain": "IP Addressing",
+    "title": "DHCP Lease Process",
+    "body": "DORA: Discover (broadcast), Offer (server proposes IP), Request (client accepts), Acknowledge (server confirms). Lease has a duration — client renews at 50% and 87.5%. DHCP relay forwards across subnets. Options include: gateway, DNS servers, domain name, NTP. Conflicts resolved by declining.",
+    "tags": ["dhcp", "ip", "addressing"],
+    "difficulty": 1
+  },
+  {
+    "id": "net-ipv6",
+    "domain": "IP Addressing",
+    "title": "IPv6 Essentials",
+    "body": "128-bit addresses: 2001:db8::1. No NAT needed — every device gets a global address. No broadcast — uses multicast instead. SLAAC auto-configures from router advertisements. Link-local (fe80::/10) always present. Dual-stack runs v4 and v6 simultaneously. /64 is the standard subnet size.",
+    "tags": ["ipv6", "addressing", "slaac"],
+    "difficulty": 2
+  },
+  {
+    "id": "net-load-balancing",
+    "domain": "Application",
+    "title": "Load Balancing: L4 vs L7",
+    "body": "L4 (transport): routes by IP+port, fast, no payload inspection. L7 (application): routes by HTTP headers/path/cookies, enables sticky sessions, SSL termination, content-based routing. Algorithms: round-robin, least-connections, IP-hash, weighted. Health checks remove dead backends.",
+    "tags": ["load-balancer", "l4", "l7"],
+    "difficulty": 2
+  },
+  {
+    "id": "net-proxy-types",
+    "domain": "Application",
+    "title": "Forward vs Reverse Proxy",
+    "body": "Forward proxy: client-side, hides clients from servers (corporate proxy, VPN). Reverse proxy: server-side, hides servers from clients (nginx, HAProxy). Reverse proxies handle SSL termination, caching, compression, load balancing. Transparent proxies intercept without client config.",
+    "tags": ["proxy", "reverse-proxy", "nginx"],
+    "difficulty": 1
+  },
+  {
+    "id": "net-icmp",
+    "domain": "Network",
+    "title": "ICMP: More Than Ping",
+    "body": "ICMP carries error messages and diagnostics. Type 0/8: echo reply/request (ping). Type 3: destination unreachable (with codes: network, host, port, fragmentation needed). Type 11: time exceeded (traceroute). Type 5: redirect. MTU path discovery uses Type 3 Code 4. Often rate-limited or filtered.",
+    "tags": ["icmp", "ping", "diagnostics"],
+    "difficulty": 1
+  },
+  {
+    "id": "net-mtu-fragmentation",
+    "domain": "Network",
+    "title": "MTU & Fragmentation",
+    "body": "MTU = max transmission unit (typically 1500 bytes Ethernet). Packets larger than MTU are fragmented (IPv4) or dropped with ICMP too-big (IPv6). Path MTU Discovery finds the lowest MTU along the route. Jumbo frames (9000 bytes) for datacenter networks. MSS = MTU - headers, negotiated in TCP handshake.",
+    "tags": ["mtu", "fragmentation", "pmtud"],
+    "difficulty": 2
+  },
+  {
+    "id": "net-wireshark-tcpdump",
+    "domain": "Troubleshooting",
+    "title": "Packet Capture: tcpdump & Wireshark",
+    "body": "tcpdump -i eth0 -n port 443 for targeted captures. -w file.pcap saves for Wireshark analysis. Wireshark display filters: tcp.port==80, http.request.method==POST, ip.addr==10.0.0.1. Follow TCP stream shows full conversation. tshark for CLI analysis. Capture filters (BPF) reduce volume.",
+    "tags": ["tcpdump", "wireshark", "troubleshooting"],
+    "difficulty": 2
+  },
+  {
+    "id": "net-routing-basics",
+    "domain": "Routing",
+    "title": "Static vs Dynamic Routing",
+    "body": "Static routes: manually configured, simple, no overhead, doesn't adapt. Dynamic routing: protocols discover and adapt. OSPF (link-state, fast convergence, areas), RIP (distance-vector, hop count, slow), EIGRP (Cisco hybrid). Longest prefix match wins: /32 beats /24 beats /0 (default route).",
+    "tags": ["routing", "ospf", "static"],
+    "difficulty": 2
+  }
+]

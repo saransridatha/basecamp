@@ -1,0 +1,162 @@
+[
+  {
+    "id": "docker-layers",
+    "domain": "Docker Basics",
+    "title": "Image Layers & Caching",
+    "body": "Each Dockerfile instruction creates a layer. Layers are cached and reused — change a line and everything after rebuilds. Put rarely-changing instructions (apt install) early, COPY source code late. Multi-stage builds keep final images small. docker history shows layers.",
+    "tags": ["docker", "layers", "cache"],
+    "difficulty": 1
+  },
+  {
+    "id": "docker-networking",
+    "domain": "Docker Basics",
+    "title": "Docker Network Modes",
+    "body": "bridge (default, isolated network per host), host (shares host network stack), none (no networking), overlay (multi-host swarm), macvlan (assigns MAC to container). Containers on same bridge talk via DNS names. Publish ports with -p host:container.",
+    "tags": ["docker", "networking"],
+    "difficulty": 2
+  },
+  {
+    "id": "docker-volumes",
+    "domain": "Docker Basics",
+    "title": "Volumes vs Bind Mounts",
+    "body": "Volumes are managed by Docker (/var/lib/docker/volumes/), survive container removal, easy to backup. Bind mounts map host paths directly — good for dev, risky in prod. tmpfs mounts live in memory only. Named volumes preferred for databases. docker volume prune cleans unused.",
+    "tags": ["docker", "volumes", "storage"],
+    "difficulty": 1
+  },
+  {
+    "id": "docker-compose-services",
+    "domain": "Docker Compose",
+    "title": "Compose Service Dependencies",
+    "body": "depends_on controls startup order but NOT readiness. Use healthcheck + condition: service_healthy for real dependency. profiles group optional services. extend reuses base configs. docker compose watch (v2.22+) enables hot-reload for dev.",
+    "tags": ["compose", "dependencies"],
+    "difficulty": 2
+  },
+  {
+    "id": "k8s-pod-lifecycle",
+    "domain": "Kubernetes Core",
+    "title": "Pod Lifecycle",
+    "body": "Pending → Running → Succeeded/Failed. Phases: scheduling, image pulling, container creation. Init containers run first sequentially. Probes: livenessProbe (restart if fails), readinessProbe (remove from service), startupProbe (slow-starting apps). Graceful shutdown via preStop hook + SIGTERM.",
+    "tags": ["kubernetes", "pods", "lifecycle"],
+    "difficulty": 2
+  },
+  {
+    "id": "k8s-services",
+    "domain": "Kubernetes Core",
+    "title": "Service Types",
+    "body": "ClusterIP (internal only, default), NodePort (static port on each node, 30000-32767), LoadBalancer (provisions cloud LB), ExternalName (DNS alias). Headless service (clusterIP: None) returns pod IPs directly — used by StatefulSets.",
+    "tags": ["kubernetes", "services", "networking"],
+    "difficulty": 2
+  },
+  {
+    "id": "k8s-deployments-vs-statefulsets",
+    "domain": "Kubernetes Core",
+    "title": "Deployment vs StatefulSet",
+    "body": "Deployments: stateless, interchangeable pods, rolling updates. StatefulSets: stable network identity (pod-0, pod-1), ordered creation/deletion, persistent volume per pod. Use StatefulSet for databases, Kafka, ZooKeeper. Deployment for web servers, APIs.",
+    "tags": ["kubernetes", "deployment", "statefulset"],
+    "difficulty": 2
+  },
+  {
+    "id": "k8s-configmaps-secrets",
+    "domain": "Kubernetes Config",
+    "title": "ConfigMaps & Secrets",
+    "body": "ConfigMaps store non-sensitive config as key-value pairs. Secrets are base64-encoded (NOT encrypted by default). Mount as volumes or inject as env vars. Immutable ConfigMaps/Secrets prevent accidental updates. Use external-secrets-operator for vault integration.",
+    "tags": ["kubernetes", "config", "secrets"],
+    "difficulty": 1
+  },
+  {
+    "id": "k8s-rbac",
+    "domain": "Kubernetes Security",
+    "title": "RBAC: Roles & Bindings",
+    "body": "Role (namespace-scoped) / ClusterRole (cluster-wide) define permissions on resources (verbs: get, list, create, delete). RoleBinding / ClusterRoleBinding assign to users/groups/serviceaccounts. Principle of least privilege. kubectl auth can-i to check.",
+    "tags": ["kubernetes", "rbac", "security"],
+    "difficulty": 2
+  },
+  {
+    "id": "k8s-hpa",
+    "domain": "Kubernetes Scaling",
+    "title": "Horizontal Pod Autoscaler",
+    "body": "HPA scales pod replicas based on CPU, memory, or custom metrics. Needs metrics-server. Default cooldown: 5m scaledown, 3m scaleup. behavior field tunes scaling speed. KEDA extends HPA with event-driven scaling (queue depth, HTTP rate). VPA adjusts resource requests instead.",
+    "tags": ["kubernetes", "autoscaling", "hpa"],
+    "difficulty": 2
+  },
+  {
+    "id": "k8s-ingress",
+    "domain": "Kubernetes Networking",
+    "title": "Ingress Controllers",
+    "body": "Ingress defines HTTP routing rules (host/path → service). Needs an ingress controller (nginx, traefik, HAProxy). TLS termination via tls.secretName. IngressClass selects which controller handles it. Gateway API is the newer alternative with more expressive routing.",
+    "tags": ["kubernetes", "ingress", "networking"],
+    "difficulty": 2
+  },
+  {
+    "id": "k8s-pv-pvc",
+    "domain": "Kubernetes Storage",
+    "title": "PersistentVolumes & Claims",
+    "body": "PV = cluster storage resource. PVC = request for storage. StorageClass enables dynamic provisioning. Access modes: ReadWriteOnce, ReadOnlyMany, ReadWriteMany. Reclaim policies: Retain (manual cleanup), Delete (auto-remove). volumeClaimTemplates in StatefulSets create per-pod PVCs.",
+    "tags": ["kubernetes", "storage", "pv"],
+    "difficulty": 2
+  },
+  {
+    "id": "k8s-network-policies",
+    "domain": "Kubernetes Security",
+    "title": "Network Policies",
+    "body": "Default: all pods can talk to all pods. NetworkPolicy restricts ingress/egress by pod labels, namespaces, or CIDR. Requires a CNI that supports it (Calico, Cilium — not Flannel). Deny-all + allow specific is the secure pattern. Empty podSelector = applies to all pods in namespace.",
+    "tags": ["kubernetes", "networking", "security"],
+    "difficulty": 3
+  },
+  {
+    "id": "k8s-helm",
+    "domain": "Kubernetes Tooling",
+    "title": "Helm Charts",
+    "body": "Helm = package manager for K8s. Chart = template bundle. Values.yaml for config. helm install/upgrade/rollback. Hooks run at lifecycle points (pre-install, post-upgrade). helm template for dry-run rendering. OCI registries store charts alongside images.",
+    "tags": ["kubernetes", "helm", "tooling"],
+    "difficulty": 1
+  },
+  {
+    "id": "docker-security",
+    "domain": "Docker Security",
+    "title": "Container Security Basics",
+    "body": "Don't run as root: USER directive or runAsNonRoot. Read-only rootfs: --read-only. Drop capabilities: --cap-drop ALL --cap-add NET_BIND_SERVICE. Scan images: trivy, grype. No :latest in prod. Distroless/scratch base images minimize attack surface. Seccomp profiles restrict syscalls.",
+    "tags": ["docker", "security"],
+    "difficulty": 2
+  },
+  {
+    "id": "docker-buildkit",
+    "domain": "Docker Basics",
+    "title": "BuildKit Features",
+    "body": "BuildKit (DOCKER_BUILDKIT=1, default in recent Docker): parallel stage builds, better caching, build secrets (--mount=type=secret), SSH forwarding (--mount=type=ssh), cache mounts for package managers. Multi-platform builds via docker buildx (cross-compile ARM on x86).",
+    "tags": ["docker", "buildkit", "builds"],
+    "difficulty": 2
+  },
+  {
+    "id": "k8s-resource-limits",
+    "domain": "Kubernetes Core",
+    "title": "Resource Requests & Limits",
+    "body": "Requests = guaranteed minimum (used for scheduling). Limits = hard ceiling. CPU is throttled at limit (compressible). Memory triggers OOMKill at limit (incompressible). LimitRange sets namespace defaults. ResourceQuota caps total namespace usage. QoS: Guaranteed > Burstable > BestEffort.",
+    "tags": ["kubernetes", "resources", "scheduling"],
+    "difficulty": 2
+  },
+  {
+    "id": "k8s-taints-tolerations",
+    "domain": "Kubernetes Scheduling",
+    "title": "Taints & Tolerations",
+    "body": "Taints repel pods from nodes: kubectl taint nodes node1 key=value:NoSchedule. Pods need a matching toleration to land there. Effects: NoSchedule, PreferNoSchedule, NoExecute (evicts running pods). Used for dedicated nodes (GPU), maintenance, and control-plane isolation.",
+    "tags": ["kubernetes", "scheduling", "taints"],
+    "difficulty": 2
+  },
+  {
+    "id": "k8s-crd-operators",
+    "domain": "Kubernetes Extensibility",
+    "title": "CRDs & Operators",
+    "body": "Custom Resource Definitions extend the Kubernetes API with your own resource types. Operators combine CRDs + controllers to automate complex app lifecycle (install, scale, backup, upgrade). operator-sdk and kubebuilder are frameworks. Operators encode domain expertise as code.",
+    "tags": ["kubernetes", "crd", "operators"],
+    "difficulty": 3
+  },
+  {
+    "id": "docker-multi-stage",
+    "domain": "Docker Basics",
+    "title": "Multi-Stage Builds",
+    "body": "Multiple FROM statements in one Dockerfile. Build stage compiles code, final stage copies only artifacts. Result: tiny production images. COPY --from=builder /app/bin /usr/local/bin/. Common: Go binary in scratch, Java jar in eclipse-temurin, Python with build deps stripped.",
+    "tags": ["docker", "multi-stage", "optimization"],
+    "difficulty": 1
+  }
+]
